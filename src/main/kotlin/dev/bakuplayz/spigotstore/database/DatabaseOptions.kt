@@ -1,6 +1,7 @@
 package dev.bakuplayz.spigotstore.database
 
-data class DatabaseOptions(
+
+data class DatabaseOptions @JvmOverloads constructor(
     val port: Int,
     val host: String,
     val username: String,

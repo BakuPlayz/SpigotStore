@@ -66,7 +66,7 @@ abstract class SelectQuery<T>(table: String, private var clazz: Class<T>) : Base
     /**
      * {@inheritDoc}
      */
-    override fun where(column: String, operator: String, value: Any): SelectQuery<T> {
+    public override fun where(column: String, operator: String, value: Any): SelectQuery<T> {
         super.where(column, operator, value)
         return this
     }

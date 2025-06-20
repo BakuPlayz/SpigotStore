@@ -15,7 +15,6 @@ interface EntityMapper<T> {
 
     fun getValues(entity: T): List<Any>
 
-
     fun getColumns(): List<String> {
         return getColumnDefinitions().values.toList()
     }

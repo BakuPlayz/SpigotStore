@@ -39,7 +39,7 @@ class DeleteQuery(table: String) : BaseQuery() {
     /**
      * {@inheritDoc}
      */
-    override fun where(column: String, operator: String, value: Any): DeleteQuery {
+    public override fun where(column: String, operator: String, value: Any): DeleteQuery {
         super.where(column, operator, column)
         return this
     }

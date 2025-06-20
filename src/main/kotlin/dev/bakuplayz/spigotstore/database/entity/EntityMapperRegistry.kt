@@ -8,6 +8,7 @@ class EntityMapperRegistry {
 
         private val registry: MutableMap<Class<*>, EntityMapper<*>> = HashMap()
 
+        @JvmStatic
         fun <T> register(clazz: Class<T>, mapper: EntityMapper<T>) {
             registry[clazz] = mapper
         }
@@ -17,6 +18,7 @@ class EntityMapperRegistry {
          *
          * @throws NoSuchElementException if no mapper was registered for [clazz].
          */
+        @JvmStatic
         @Suppress("UNCHECKED_CAST")
         fun <T> get(clazz: Class<T>): EntityMapper<T> {
             return (registry[clazz]

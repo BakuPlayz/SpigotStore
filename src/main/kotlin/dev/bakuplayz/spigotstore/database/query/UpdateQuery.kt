@@ -35,7 +35,7 @@ class UpdateQuery<T>(table: String, private var clazz: Class<T>) : BaseQuery() {
     /**
      * {@inheritDoc}
      */
-    override fun where(column: String, operator: String, value: Any): UpdateQuery<T> {
+    public override fun where(column: String, operator: String, value: Any): UpdateQuery<T> {
         super.where(column, operator, value)
         return this
     }
