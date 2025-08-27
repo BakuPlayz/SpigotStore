@@ -1,5 +1,6 @@
 package dev.bakuplayz.spigotstore.persistence.sql.api.keys
 
+import dev.bakuplayz.spigotstore.persistence.sql.api.Table
 import dev.bakuplayz.spigotstore.persistence.sql.api.column.Column
 
 /**
@@ -11,7 +12,7 @@ sealed class PrimaryKey {
     /**
      * The list of columns that make up the primary key.
      */
-    abstract val columns: List<Column<*>>
+    abstract val columns: List<Column<*, *>>
 
     /**
      * Returns the SQL representation of the key, such as "(id)" or "(id, tenant_id)".
@@ -25,10 +26,10 @@ sealed class PrimaryKey {
      *
      * @property column The column that acts as the primary key.
      */
-    data class Single(val column: Column<*>) : PrimaryKey() {
+    data class Single(val column: Column<*, *>) : PrimaryKey() {
 
         /** The list containing the single primary key column. */
-        override val columns: List<Column<*>> get() = listOf(column)
+        override val columns: List<Column<*, *>> get() = listOf(column)
     }
 
     /**
@@ -37,12 +38,12 @@ sealed class PrimaryKey {
      * @property columns The list of columns that form the composite key.
      * @throws IllegalArgumentException If fewer than two columns are provided.
      */
-    data class Composite(override val columns: List<Column<*>>) : PrimaryKey() {
+    data class Composite(override val columns: List<Column<*, *>>) : PrimaryKey() {
 
         init {
             require(columns.size > 1) { "Composite primary key must have more than one column." }
         }
-        
+
     }
 
 }

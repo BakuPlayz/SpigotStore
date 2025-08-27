@@ -12,8 +12,8 @@ import java.util.concurrent.CompletableFuture
  *
  * @param <T> the type to create according to.
  */
-class CreateQuery<T>(
-    table: Table<T>,
+class CreateQuery<T, TABLE : Table<T, TABLE>>(
+    table: TABLE,
     clazz: Class<T>,
     ifNotExist: Boolean,
     context: QueryContext,

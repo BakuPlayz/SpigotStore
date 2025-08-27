@@ -1,6 +1,7 @@
 package dev.bakuplayz.spigotstore.persistence.sql.api.queries
 
 import dev.bakuplayz.spigotstore.persistence.common.QueryType
+import dev.bakuplayz.spigotstore.persistence.sql.api.condition.Condition
 import dev.bakuplayz.spigotstore.persistence.sql.impl.queries.QueryContext
 import java.util.*
 import java.util.concurrent.CompletableFuture
@@ -36,8 +37,8 @@ open class UpdateQuery<T>(
     /**
      * {@inheritDoc}
      */
-    public override fun where(column: String, operator: String, value: Any): UpdateQuery<T> {
-        super.where(column, operator, value)
+    override fun where(condition: Condition): UpdateQuery<T> {
+        super.where(condition)
         return this
     }
 

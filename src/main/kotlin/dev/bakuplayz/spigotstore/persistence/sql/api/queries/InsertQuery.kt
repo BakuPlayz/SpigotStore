@@ -1,6 +1,7 @@
 package dev.bakuplayz.spigotstore.persistence.sql.api.queries
 
 import dev.bakuplayz.spigotstore.persistence.common.QueryType
+import dev.bakuplayz.spigotstore.persistence.sql.api.condition.Condition
 import dev.bakuplayz.spigotstore.persistence.sql.impl.queries.QueryContext
 import java.util.*
 import java.util.concurrent.CompletableFuture
@@ -27,8 +28,8 @@ abstract class InsertQuery<T>(
     }
 
 
-    override fun where(column: String, operator: String, value: Any): InsertQuery<T> {
-        super.where(column, operator, value)
+    override fun where(condition: Condition): InsertQuery<T> {
+        super.where(condition)
         return this
     }
 

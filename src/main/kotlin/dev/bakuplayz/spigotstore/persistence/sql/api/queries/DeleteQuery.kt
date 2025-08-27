@@ -11,8 +11,8 @@ import java.util.concurrent.CompletableFuture
 /**
  * A class representing a typed SQL delete query.
  */
-open class DeleteQuery<T>(
-    private val table: Table<T>,
+open class DeleteQuery<T, TABLE : Table<T, TABLE>>(
+    table: TABLE,
     clazz: Class<T>,
     context: QueryContext,
 ) : BaseQuery<T>(clazz, context) {
@@ -27,8 +27,8 @@ open class DeleteQuery<T>(
      *
      * @return the query instance.
      */
-    fun matchAll(): DeleteQuery<T> {
-        return where(ConditionBuilder(table).alwaysTrue())
+    open fun matchAll(): DeleteQuery<T, TABLE> {
+        return where(ConditionBuilder().alwaysTrue())
     }
 
 
@@ -43,7 +43,7 @@ open class DeleteQuery<T>(
     }
 
 
-    override fun where(condition: Condition): DeleteQuery<T> {
+    override fun where(condition: Condition): DeleteQuery<T, TABLE> {
         super.where(condition)
         return this
     }

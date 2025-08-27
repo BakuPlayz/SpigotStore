@@ -14,12 +14,12 @@ interface QueryProvider {
      * Creates a builder for a CREATE TABLE query.
      *
      * @param T The type of the entity class.
-     * @param table The name of the SQL table.
+     * @param table The class of the SQL table.
      * @param clazz The class representing the entity type.
      * @param ifNotExist Whether to include `IF NOT EXISTS` clause.
      * @return A [CreateQuery] builder for the table.
      */
-    fun <T> create(table: String, clazz: Class<T>, ifNotExist: Boolean): CreateQuery<T>
+    fun <T, TABLE : Table<T, TABLE>> create(table: TABLE, clazz: Class<T>, ifNotExist: Boolean): CreateQuery<T, TABLE>
 
     /**
      * Creates a builder for an INSERT query.
@@ -46,21 +46,21 @@ interface QueryProvider {
      * Creates a builder for a COUNT query.
      *
      * @param T The type of the entity class.
-     * @param table The name of the SQL table.
+     * @param table The class of the SQL table.
      * @param clazz The class representing the entity type.
      * @return A [CountQuery] builder for the table.
      */
-    fun <T> count(table: String, clazz: Class<T>): CountQuery<T>
+    fun <T, TABLE : Table<T, TABLE>> count(table: TABLE, clazz: Class<T>): CountQuery<T, TABLE>
 
     /**
      * Creates a builder for a DELETE query.
      *
      * @param T The type of the entity class.
-     * @param table The name of the SQL table.
+     * @param table The class of the SQL table.
      * @param clazz The class representing the entity type.
      * @return A [DeleteQuery] builder for the table.
      */
-    fun <T> delete(table: String, clazz: Class<T>): DeleteQuery<T>
+    fun <T, TABLE : Table<T, TABLE>> delete(table: TABLE, clazz: Class<T>): DeleteQuery<T, TABLE>
 
     /**
      * Creates a builder for a SELECT query.

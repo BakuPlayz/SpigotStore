@@ -19,8 +19,8 @@ class MySQLFormatter : SQLFormatter {
         else -> value
     }
 
-    override fun formatPlaceholder(column: String, columnDefs: Map<String, String>) {
-
+    override fun formatPlaceholder(column: String, columnDefs: Map<String, String>): String {
+        return ""
     }
 
     fun toUnhexParam(value: Any): String =

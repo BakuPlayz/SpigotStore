@@ -26,7 +26,6 @@ class PostgresProvider(
     options: DatabaseOptions
 ) : QueryProvider {
 
-
     private var queryScheduler = QueryScheduler(connectionManager.createPool(options), taskScheduler)
 
     private var context = QueryContext(
@@ -38,7 +37,11 @@ class PostgresProvider(
         options
     )
 
-    override fun <T> create(table: String, clazz: Class<T>, ifNotExist: Boolean): CreateQuery<T> {
+    override fun <T, TABLE : Table<T, TABLE>> create(
+        table: TABLE,
+        clazz: Class<T>,
+        ifNotExist: Boolean
+    ): CreateQuery<T, TABLE> {
         return CreateQuery(table, clazz, ifNotExist, context)
     }
 
@@ -50,11 +53,11 @@ class PostgresProvider(
         return UpdateQuery(table, clazz, context)
     }
 
-    override fun <T> count(table: String, clazz: Class<T>): CountQuery<T> {
+    override fun <T, TABLE : Table<T, TABLE>> count(table: TABLE, clazz: Class<T>): CountQuery<T, TABLE> {
         return CountQuery(table, clazz, context)
     }
 
-    override fun <T> delete(table: String, clazz: Class<T>): DeleteQuery<T> {
+    override fun <T, TABLE : Table<T, TABLE>> delete(table: TABLE, clazz: Class<T>): DeleteQuery<T, TABLE> {
         return DeleteQuery(table, clazz, context)
     }
 

@@ -2,6 +2,7 @@ package dev.bakuplayz.spigotstore.persistence.sql.api.queries
 
 import com.fasterxml.jackson.core.JsonProcessingException
 import dev.bakuplayz.spigotstore.common.log.Log
+import dev.bakuplayz.spigotstore.persistence.sql.api.condition.Condition
 import dev.bakuplayz.spigotstore.persistence.sql.impl.queries.QueryContext
 import dev.bakuplayz.spigotstore.registries.json.impl.JsonMapperRegistry
 import java.io.IOException
@@ -66,8 +67,8 @@ abstract class SelectQuery<T>(
     /**
      * {@inheritDoc}
      */
-    public override fun where(column: String, operator: String, value: Any): SelectQuery<T> {
-        super.where(column, operator, value)
+    override fun where(condition: Condition): SelectQuery<T> {
+        super.where(condition)
         return this
     }
 

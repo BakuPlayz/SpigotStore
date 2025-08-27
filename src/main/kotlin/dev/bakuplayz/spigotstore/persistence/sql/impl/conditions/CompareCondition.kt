@@ -6,7 +6,7 @@ import dev.bakuplayz.spigotstore.persistence.sql.api.condition.Condition
 
 
 class CompareCondition(
-    private val column: Column<*>,
+    private val column: Column<*, *>,
     private val operator: CompareOp,
     private val value: Any?
 ) : Condition {

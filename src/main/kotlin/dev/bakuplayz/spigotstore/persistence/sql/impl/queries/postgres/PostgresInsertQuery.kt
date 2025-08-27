@@ -5,7 +5,7 @@ import dev.bakuplayz.spigotstore.persistence.sql.impl.queries.QueryContext
 
 class PostgresInsertQuery<T>(
     table: String,
-    private val clazz: Class<T>,
+    clazz: Class<T>,
     private val ifNotExist: Boolean,
     context: QueryContext,
 ) : InsertQuery<T>(clazz, context) {

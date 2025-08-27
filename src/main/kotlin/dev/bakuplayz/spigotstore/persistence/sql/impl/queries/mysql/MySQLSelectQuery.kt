@@ -1,7 +1,6 @@
 package dev.bakuplayz.spigotstore.persistence.sql.impl.queries.mysql
 
 import dev.bakuplayz.spigotstore.persistence.sql.api.queries.SelectQuery
-import dev.bakuplayz.spigotstore.persistence.sql.impl.formatters.MySQLFormatter
 import dev.bakuplayz.spigotstore.persistence.sql.impl.queries.QueryContext
 
 class MySQLSelectQuery<T>(
@@ -10,8 +9,8 @@ class MySQLSelectQuery<T>(
     context: QueryContext,
 ) : SelectQuery<T>(table, clazz, context) {
 
-    override fun where(column: String, operator: String, value: Any): SelectQuery<T> {
-        query.append(" WHERE ").append(column).append(" ").append(operator).append(" ")
+    /*override fun where(condition: Condition): SelectQuery<T> {
+        query.append(" WHERE ").append(condition).append(" ").append(operator).append(" ")
 
         val formatter = context.formatter as MySQLFormatter
 
@@ -23,7 +22,7 @@ class MySQLSelectQuery<T>(
         }
 
         return this
-    }
+    }*/
 
     override fun whereJSON(
         column: String,

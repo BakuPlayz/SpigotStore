@@ -10,6 +10,7 @@ import dev.bakuplayz.spigotstore.persistence.sql.api.queries.DeleteQuery
 import dev.bakuplayz.spigotstore.persistence.sql.api.queries.UpdateQuery
 import dev.bakuplayz.spigotstore.persistence.sql.core.ConnectionManager
 import dev.bakuplayz.spigotstore.persistence.sql.core.QueryScheduler
+import dev.bakuplayz.spigotstore.persistence.sql.impl.formatters.MySQLFormatter
 import dev.bakuplayz.spigotstore.persistence.sql.impl.queries.QueryContext
 import dev.bakuplayz.spigotstore.registries.entity.impl.EntityMapperRegistry
 import dev.bakuplayz.spigotstore.persistence.sql.impl.queries.mysql.MySQLInsertQuery
@@ -24,13 +25,22 @@ class MySQLProvider(
     options: DatabaseOptions
 ) : QueryProvider {
 
-    private var backupStore = BackupQueryStore(options.computeInstanceId())
-
     private var queryScheduler = QueryScheduler(connectionManager.createPool(options), taskScheduler)
 
-    private var context = QueryContext(backupStore, queryScheduler, jsonRegistry, entityRegistry, options)
+    private var context = QueryContext(
+        BackupQueryStore(options.computeInstanceId()),
+        queryScheduler,
+        jsonRegistry,
+        entityRegistry,
+        MySQLFormatter(),
+        options
+    )
 
-    override fun <T> create(table: String, clazz: Class<T>, ifNotExist: Boolean): CreateQuery<T> {
+    override fun <T, TABLE : Table<T, TABLE>> create(
+        table: TABLE,
+        clazz: Class<T>,
+        ifNotExist: Boolean
+    ): CreateQuery<T, TABLE> {
         return CreateQuery(table, clazz, ifNotExist, context)
     }
 
@@ -42,12 +52,12 @@ class MySQLProvider(
         return UpdateQuery(table, clazz, context)
     }
 
-    override fun count(table: String): CountQuery {
-        return CountQuery(table, context)
+    override fun <T, TABLE : Table<T, TABLE>> count(table: TABLE, clazz: Class<T>): CountQuery<T, TABLE> {
+        return CountQuery(table, clazz, context)
     }
 
-    override fun delete(table: String): DeleteQuery {
-        return DeleteQuery(table, context)
+    override fun <T, TABLE : Table<T, TABLE>> delete(table: TABLE, clazz: Class<T>): DeleteQuery<T, TABLE> {
+        return DeleteQuery(table, clazz, context)
     }
 
     override fun <T> select(table: String, clazz: Class<T>): MySQLSelectQuery<T> {

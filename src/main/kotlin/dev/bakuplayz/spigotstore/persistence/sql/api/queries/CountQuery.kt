@@ -17,7 +17,7 @@ import java.util.concurrent.CompletableFuture
  * @param clazz the class of the entity type
  * @param context the query context providing scheduler and dialect info
  */
-class CountQuery<T, TABLE : Table<T>>(
+class CountQuery<T, TABLE : Table<T, TABLE>>(
     val table: TABLE,
     clazz: Class<T>,
     context: QueryContext
